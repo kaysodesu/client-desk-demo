@@ -1,20 +1,20 @@
-# Client Desk — Live Demo
+# Client Desk — Live Demo & Learning Hub
 
-**▶ Try it now: https://kaysodesu.github.io/client-desk-demo/**
+**▶ Visit the site: https://kaysodesu.github.io/client-desk-demo/**
 
 Client Desk is the back office for independent consultants, coaches and freelancers. It brings together a client pipeline, 23 done-for-you client emails, auto-numbered invoices and a scope-of-work agreement builder, in one private app for your phone and computer.
 
 ![Client Desk on desktop and phone](preview.png)
 
-This demo is loaded with a sample business (Northside Ops Consulting) so you can click through everything right away:
+## Learn it your way
+| | |
+|---|---|
+| 🧭 **[Guided tour](https://kaysodesu.github.io/client-desk-demo/app/?tour)** | 2 minutes, step by step inside the live demo |
+| 📖 **[Read-through guide](https://kaysodesu.github.io/client-desk-demo/guide.html)** | Every screen explained with screenshots and tips |
+| ▶️ **[Video tutorial](https://kaysodesu.github.io/client-desk-demo/#watch)** | A captioned walkthrough with clickable chapters |
+| 🧩 **[Mix it up](https://kaysodesu.github.io/client-desk-demo/#mix)** | Watch, read and try each chapter in turn |
 
-- **Today:** open clients, overdue actions, what's owed and what's been collected
-- **Clients:** a 10-stage pipeline with next actions and a 10-step checklist
-- **Emails:** 23 templates that fill in from the client you pick
-- **Invoices:** line items, tax, deposits, paid/unpaid/overdue status
-- **Scope & terms:** a 12-section agreement that writes itself from a short form
-
-Your changes are saved only in your own browser. Use **Reset** in the top bar to start over.
+Or jump straight into the **[live demo](https://kaysodesu.github.io/client-desk-demo/app/)**. It's loaded with a sample business (Northside Ops Consulting), and your changes stay in your own browser.
 
 ## Demo vs. full version
 
@@ -33,7 +33,7 @@ Your changes are saved only in your own browser. Use **Reset** in the top bar to
 **[Get the full version on Gumroad →](https://kcasontechsolutions.gumroad.com/l/client-desk)**
 
 ## Feedback
-Tried it? Tell us what worked, what was confusing and what you'd want next by opening an [issue](https://github.com/kaysodesu/client-desk-demo/issues).
+Tried it? Use the **[feedback form](https://kaysodesu.github.io/client-desk-demo/#feedback)** to tell us how it went, what would make it better, what industry you're in and what made you give it a try. It takes about two minutes.
 
 ---
-© 2026 Cason Point Network. This demo is provided for evaluation only. It may not be copied, redistributed or used as the basis of another product. See [LICENSE.md](LICENSE.md).
+© 2026 Cason Point Network. This site and demo are provided for evaluation only. They may not be copied, redistributed or used as the basis of another product. See [LICENSE.md](LICENSE.md).

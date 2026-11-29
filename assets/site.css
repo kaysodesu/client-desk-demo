@@ -1,0 +1,65 @@
+/* Project site (landing page + guide). Builds on the app's css/app.css variables and components. */
+body.site { background: var(--bg); }
+.site-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 12px 24px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-nav .links { display: flex; gap: 16px; margin-left: auto; align-items: center; }
+.site-nav .links a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+section.band { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.eyebrow { font: 750 12px/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0 0 10px; }
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 56px 0 48px; }
+.hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 16px; }
+.hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 24px; }
+.hero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(10, 30, 28, .18); }
+.section-head { max-width: 720px; margin-bottom: 28px; }
+.section-head h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.015em; }
+.section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+.learn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.learn .card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s; }
+.learn .card:hover { transform: translateY(-3px); border-color: var(--brand); }
+.learn .icon { font-size: 28px; }
+.learn h3 { margin: 4px 0 0; font-size: 18px; }
+.learn p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+.learn .meta-line { font-size: 12.5px; font-weight: 700; color: var(--brand); }
+.video-box { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+.video-box video { width: 100%; border-radius: 12px; background: #000; border: 1px solid var(--line); }
+.chapters { list-style: none; margin: 0; padding: 0; }
+.chapters a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 9px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.chapters a:hover { background: var(--brand-soft); color: var(--brand); }
+.chapters span { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+.mix { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.mix td { background: var(--surface); padding: 14px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.mix td:first-child { border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; width: 40%; }
+.mix td:last-child { border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; text-align: right; white-space: nowrap; }
+.mix b { display: block; }
+.mix small { color: var(--muted); }
+.mix .row { justify-content: flex-end; }
+.compare { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.compare th, .compare td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 22%; }
+.cta { text-align: center; }
+.cta .row { justify-content: center; }
+.feedback-box { max-width: 760px; }
+.site-foot { padding: 30px 0 50px; color: var(--muted); font-size: 13px; }
+/* Guide page */
+.guide { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 40px 0 60px; }
+.guide nav { position: sticky; top: 80px; align-self: start; }
+.guide nav a { display: block; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
+.guide nav a:hover { background: var(--brand-soft); color: var(--brand); }
+.guide article { max-width: 760px; }
+.guide h1 { font-size: clamp(30px, 4vw, 42px); margin: 0 0 8px; }
+.guide h2 { font-size: 26px; margin: 48px 0 6px; scroll-margin-top: 80px; }
+.guide img { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: 12px 0; }
+.guide ol, .guide ul { padding-left: 22px; } .guide li + li { margin-top: 6px; }
+.chapter-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+@media (max-width: 900px) {
+  .hero, .video-box, .guide { grid-template-columns: 1fr; }
+  .learn { grid-template-columns: 1fr 1fr; }
+  .guide nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  .site-nav .links a.hide-sm { display: none; }
+  .mix td { display: block; border-radius: 0 !important; border-left: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left !important; width: auto !important; }
+  .mix td:first-child { border-radius: 12px 12px 0 0 !important; border-bottom: 0; }
+  .mix td:last-child { border-radius: 0 0 12px 12px !important; border-top: 0; }
+  .mix .row { justify-content: flex-start; }
+}
+@media (max-width: 560px) { .learn { grid-template-columns: 1fr; } section.band { padding: 44px 0; } .site-nav { padding: 10px 14px; gap: 10px; } }
