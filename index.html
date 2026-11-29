@@ -1431,7 +1431,8 @@ if (DEMO) {
 }
 brand(); render();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+// Only the installable build ships sw.js; the single-file edition and the demo drop the manifest link.
+if ('serviceWorker' in navigator && location.protocol !== 'file:' && document.querySelector('link[rel="manifest"]')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
