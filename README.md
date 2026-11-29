@@ -30,7 +30,7 @@ Or jump straight into the **[live demo](https://kaysodesu.github.io/client-desk-
 | User, install, deploy and spec guides | — | ✓ |
 | Complete source code (HTML, CSS, JavaScript) | — | ✓ |
 
-**[Get the full version on Gumroad →](https://kcasontechsolutions.gumroad.com/l/client-desk)**
+**The full version launches soon. [Join the launch list →](https://kaysodesu.github.io/client-desk-demo/#waitlist)**
 
 ## Feedback
 Tried it? Use the **[feedback form](https://kaysodesu.github.io/client-desk-demo/#feedback)** to tell us how it went, what would make it better, what industry you're in and what made you give it a try. It takes about two minutes.

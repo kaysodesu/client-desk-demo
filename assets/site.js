@@ -138,14 +138,100 @@ function mountFeedbackForm(container, { endpoint, source = 'site', version = '',
 return { mountFeedbackForm };
 })();
 
+__modules["js/core/waitlist.js"] = (() => {
+/** Launch waitlist: validation and the payload sent to the form service (same Formspree form as feedback). */
+const { INDUSTRIES } = __modules["js/core/feedback.js"];
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const clip = (v, n) => String(v ?? '').trim().slice(0, n);
+
+function validateWaitlist(a = {}) {
+  const errors = [];
+  if (!EMAIL_RE.test(clip(a.email, 200))) errors.push('Enter your email so we can tell you when it launches.');
+  if (a.industry && !INDUSTRIES.includes(a.industry)) errors.push('Choose an industry from the list.');
+  if (a.industry === 'Other' && !clip(a.industryOther, 100)) errors.push('Tell us your industry.');
+  return errors;
+}
+
+function waitlistPayload(a = {}, { source = 'site' } = {}) {
+  const industry = a.industry === 'Other' ? `Other: ${clip(a.industryOther, 100)}` : clip(a.industry, 100);
+  return {
+    _subject: `Client Desk waitlist: ${industry || 'industry not given'}`,
+    Type: 'Launch waitlist sign-up',
+    email: clip(a.email, 200),
+    'First name': clip(a.name, 80),
+    Industry: industry,
+    'Where they signed up': source,
+  };
+}
+
+return { validateWaitlist, waitlistPayload };
+})();
+
+__modules["js/ui/waitlist-form.js"] = (() => {
+/** Launch waitlist form. Used on the project site and in the demo while the full version isn't on sale yet. */
+const { INDUSTRIES, sendFeedback } = __modules["js/core/feedback.js"];
+const { validateWaitlist, waitlistPayload } = __modules["js/core/waitlist.js"];
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let uid = 0;
+
+function mountWaitlistForm(container, { endpoint, source = 'site' } = {}) {
+  const id = `wl${++uid}`;
+  container.innerHTML = `
+  <form class="wl-form form" novalidate>
+    <div class="two">
+      <div><label for="${id}-em">Email *</label><input id="${id}-em" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      <div><label for="${id}-nm">First name</label><input id="${id}-nm" name="firstName" autocomplete="given-name" maxlength="80"></div>
+    </div>
+    <div class="two">
+      <div><label for="${id}-ind">Your industry</label><select id="${id}-ind" name="industry"><option value="">Choose one (optional)…</option>${INDUSTRIES.map((x) => `<option>${esc(x)}</option>`).join('')}</select></div>
+      <div class="wl-other" hidden><label for="${id}-io">Your industry</label><input id="${id}-io" name="industryOther" maxlength="100"></div>
+    </div>
+    <p class="wl-msg notready" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">Notify me at launch</button><span class="muted small">One email when it launches. No spam, and we never share your address.</span></div>
+  </form>`;
+  const form = container.querySelector('form');
+  const msg = form.querySelector('.wl-msg');
+  const other = form.querySelector('.wl-other');
+  const ind = form.elements.namedItem('industry');
+  ind.addEventListener('change', () => { other.hidden = ind.value !== 'Other'; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    // Read via FormData: a field called "name" would collide with the form's own .name property.
+    const fd = new FormData(form);
+    const answers = { email: fd.get('email') || '', name: fd.get('firstName') || '', industry: fd.get('industry') || '', industryOther: fd.get('industryOther') || '' };
+    const errors = validateWaitlist(answers);
+    if (errors.length) { msg.textContent = errors.join(' '); return; }
+    if (!endpoint) { msg.textContent = 'The launch list isn’t connected yet. Please try again soon.'; return; }
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Adding you…'; msg.textContent = '';
+    try {
+      await sendFeedback(endpoint, waitlistPayload(answers, { source }));
+      container.innerHTML = `<div class="fb-thanks"><h3>You're on the list! 🎉</h3><p>We'll email ${esc(answers.email.trim())} as soon as Client Desk launches. Until then, keep exploring the demo.</p></div>`;
+    } catch {
+      btn.disabled = false; btn.textContent = 'Notify me at launch';
+      msg.textContent = 'That didn’t go through. Check your connection and try again.';
+    }
+  });
+  return form;
+}
+
+return { mountWaitlistForm };
+})();
+
 __modules["site/site.js"] = (() => {
 // Project-site behaviour: the feedback form and "watch this part" links that jump the video to a chapter.
 const { mountFeedbackForm } = __modules["js/ui/feedback-form.js"];
+const { mountWaitlistForm } = __modules["js/ui/waitlist-form.js"];
 
 const cfg = window.CLIENT_DESK_SITE || {};
 
 const host = document.getElementById('feedback-form');
 if (host) mountFeedbackForm(host, { endpoint: cfg.feedbackEndpoint || '', source: 'Project site', version: cfg.version || '' });
+
+const wl = document.getElementById('waitlist-form');
+if (wl) mountWaitlistForm(wl, { endpoint: cfg.feedbackEndpoint || '', source: 'Project site' });
 
 function playFrom(seconds) {
   const video = document.getElementById('tour-video');

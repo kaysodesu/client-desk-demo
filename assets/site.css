@@ -62,4 +62,5 @@ section.band { padding: 64px 0; border-bottom: 1px solid var(--line); }
   .mix td:last-child { border-radius: 0 0 12px 12px !important; border-top: 0; }
   .mix .row { justify-content: flex-start; }
 }
-@media (max-width: 560px) { .learn { grid-template-columns: 1fr; } section.band { padding: 44px 0; } .site-nav { padding: 10px 14px; gap: 10px; } }
+@media (max-width: 560px) { .learn { grid-template-columns: 1fr; } section.band { padding: 44px 0; } .site-nav { padding: 10px 14px; gap: 10px; } .site-nav .brand small { display: none; } .site-nav .links { gap: 8px; } }
+.site-nav .btn { white-space: nowrap; }
